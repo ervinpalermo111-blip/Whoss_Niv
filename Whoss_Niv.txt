@@ -1,0 +1,977 @@
+
+local env = _G
+local fenv = getfenv()
+local HttpGetContent_3 = game:HttpGet("https://raw.githubusercontent.com/selciawashere/screepts/refs/heads/main/a")
+local v4 = loadstring(HttpGetContent_3)()
+local v5 = v4.Window(v4, {
+    Prefix = "auto",
+    Suffix = "farm"
+})
+local v6 = v4.RefreshTheme(v4, "accent", Color3.fromRGB(151, 0, 255))
+local v7 = v4.RefreshTheme(v4, "background", Color3.fromRGB(17, 19, 19))
+local v8 = v4.RefreshTheme(v4, "inline", Color3.fromRGB(27, 27, 27))
+local v9 = v4.RefreshTheme(v4, "visible_backgrounds", Color3.fromRGB(18, 18, 18))
+local v10 = v4.RefreshTheme(v4, "text_color", Color3.fromRGB(221, 223, 222))
+local v11 = v4.RefreshTheme(v4, "glow", Color3.fromRGB(151, 0, 255))
+local v12 = v4.RefreshTheme(v4, "deselected", Color3.fromRGB(89, 91, 91))
+local v13 = v4.RefreshTheme(v4, "window_outline", Color3.fromRGB(151, 0, 255))
+v5.Items.Glow.ImageColor3 = Color3.fromRGB(151, 0, 255)
+
+local MainSection = GeneralTab:CreateSection({
+    Name = '|Player|',
+    Side = 'Left'
+})
+
+MainSection:AddToggle({
+    Name = "| Hitbox Expander",
+    StartingState = false,
+    Description = "This Expands the Hitbox of Players.",
+    Callback = function(state)
+        if state then
+            loadstring(game:HttpGet('https://pastebin.com/raw/6zXxnvRE'))()
+        end
+    end
+})
+local v15 = v5:Tab({
+    Name = "Main"
+})
+local v16 = v15:Section({
+    Name = "Marshmellow Farm",
+    Side = "Left"
+})
+local v17 = v15:Section({
+    Name = "teleports",
+    Side = "Right"
+})
+local v18 = v15:Section({
+    Name = "Player Utilities",
+    Side = "Right"
+})
+local v19 = v16.Label(v16, {
+    Name = "1. TP to aprtm"
+})
+local v20 = v16.Label(v16, {
+    Name = "2. buy aprtm"
+})
+local v21 = v16.Label(v16, {
+    Name = "3. lock door"
+})
+local v22 = v16.Label(v16, {
+    Name = "4. isntant interact on"
+})
+local v23 = v16.Label(v16, {
+    Name = "5. start farming"
+})
+local LocalPlayer = game.Players.LocalPlayer
+local VirtualInputManager = game:GetService('VirtualInputManager')
+local ReplicatedStorage = game:GetService('ReplicatedStorage')
+local v27 = ReplicatedStorage:WaitForChild("RemoteEvents")
+local v28 = v27:WaitForChild("StorePurchase")
+local v29 = v16:Slider({
+    Flag = "BatchCount",
+    Name = "Batch Amount",
+    Max = 50,
+    Min = 1,
+    Callback = function() --[[ No debug info available. ]] end,
+    Default = 1
+})
+local v30 = v16:Toggle({
+    Flag = "MarshFarm",
+    Name = "Marshmallow Farm",
+    Callback = function(n, b, d)
+        local part_729 = Instance.new("Part")
+
+        part_729.Name = "FarmSafetyFloor_"
+        part_729.Size = Vector3.new(1000000000, 5, 1000000000)
+        part_729.Position = Vector3.new(0, -8, 0)
+        part_729.Anchored = true
+        part_729.CanCollide = true
+        part_729.BrickColor = BrickColor.new("Institutional white")
+        part_729.Material = Enum.Material.Glass
+        part_729.Transparency = 1
+        part_729.Parent = part_729
+        local part_391 = Instance.new("Part")
+
+        part_391.Name = "FarmSafetyFloor_"
+        part_391.Size = Vector3.new(1000000000, 5, 1000000000)
+        part_391.Position = Vector3.new(1000, -8, 0)
+        part_391.Anchored = true
+        part_391.CanCollide = true
+        part_391.BrickColor = BrickColor.new("Institutional white")
+        part_391.Material = Enum.Material.Glass
+        part_391.Transparency = 1
+        part_391.Parent = part_391
+        task.spawn(function(n)
+    local character_1 = LocalPlayer.Character
+    local character_FindFirstChild_2 = character_1.FindFirstChild
+    local v3 = character_FindFirstChild_2(character_1, "HumanoidRootPart")
+    v3.CFrame = CFrame.new(Vector3.new(v3.Position.X, -1.5, v3.Position.Z))
+    local calc_5 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _6 =  1.5 < calc_5.Magnitude
+    local calc_7 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_8 = (calc_7.Unit * 1.5)
+    local calc_9 = (v3.Position + "calc_8")
+    v3.CFrame = CFrame.new(calc_9)
+    task.wait(0.08)
+    local calc_12 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _13 =  1.5 < calc_12.Magnitude
+    local calc_14 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_15 = (calc_14.Unit * 1.5)
+    local calc_16 = (v3.Position + "calc_15")
+    v3.CFrame = CFrame.new(calc_16)
+    task.wait(0.08)
+    local calc_19 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _20 =  1.5 < calc_19.Magnitude
+    local calc_21 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_22 = (calc_21.Unit * 1.5)
+    local calc_23 = (v3.Position + "calc_22")
+    v3.CFrame = CFrame.new(calc_23)
+    task.wait(0.08)
+    local calc_26 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _27 =  1.5 < calc_26.Magnitude
+    local calc_28 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_29 = (calc_28.Unit * 1.5)
+    local calc_30 = (v3.Position + "calc_29")
+    v3.CFrame = CFrame.new(calc_30)
+    task.wait(0.08)
+    local calc_33 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _34 =  1.5 < calc_33.Magnitude
+    local calc_35 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_36 = (calc_35.Unit * 1.5)
+    local calc_37 = (v3.Position + "calc_36")
+    v3.CFrame = CFrame.new(calc_37)
+    task.wait(0.08)
+    local calc_40 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _41 =  1.5 < calc_40.Magnitude
+    local calc_42 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_43 = (calc_42.Unit * 1.5)
+    local calc_44 = (v3.Position + "calc_43")
+    v3.CFrame = CFrame.new(calc_44)
+    task.wait(0.08)
+    local calc_47 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _48 =  1.5 < calc_47.Magnitude
+    local calc_49 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_50 = (calc_49.Unit * 1.5)
+    local calc_51 = (v3.Position + "calc_50")
+    v3.CFrame = CFrame.new(calc_51)
+    task.wait(0.08)
+    local calc_54 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _55 =  1.5 < calc_54.Magnitude
+    local calc_56 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_57 = (calc_56.Unit * 1.5)
+    local calc_58 = (v3.Position + "calc_57")
+    v3.CFrame = CFrame.new(calc_58)
+    task.wait(0.08)
+    local calc_61 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _62 =  1.5 < calc_61.Magnitude
+    local calc_63 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_64 = (calc_63.Unit * 1.5)
+    local calc_65 = (v3.Position + "calc_64")
+    v3.CFrame = CFrame.new(calc_65)
+    task.wait(0.08)
+    local calc_68 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _69 =  1.5 < calc_68.Magnitude
+    local calc_70 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_71 = (calc_70.Unit * 1.5)
+    local calc_72 = (v3.Position + "calc_71")
+    v3.CFrame = CFrame.new(calc_72)
+    task.wait(0.08)
+    local calc_75 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _76 =  1.5 < calc_75.Magnitude
+    local calc_77 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_78 = (calc_77.Unit * 1.5)
+    local calc_79 = (v3.Position + "calc_78")
+    v3.CFrame = CFrame.new(calc_79)
+    task.wait(0.08)
+    local calc_82 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _83 =  1.5 < calc_82.Magnitude
+    local calc_84 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_85 = (calc_84.Unit * 1.5)
+    local calc_86 = (v3.Position + "calc_85")
+    v3.CFrame = CFrame.new(calc_86)
+    task.wait(0.08)
+    local calc_89 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _90 =  1.5 < calc_89.Magnitude
+    local calc_91 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_92 = (calc_91.Unit * 1.5)
+    local calc_93 = (v3.Position + "calc_92")
+    v3.CFrame = CFrame.new(calc_93)
+    task.wait(0.08)
+    local calc_96 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _97 =  1.5 < calc_96.Magnitude
+    local calc_98 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_99 = (calc_98.Unit * 1.5)
+    local calc_100 = (v3.Position + "calc_99")
+    v3.CFrame = CFrame.new(calc_100)
+    task.wait(0.08)
+    local calc_103 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _104 =  1.5 < calc_103.Magnitude
+    local calc_105 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_106 = (calc_105.Unit * 1.5)
+    local calc_107 = (v3.Position + "calc_106")
+    v3.CFrame = CFrame.new(calc_107)
+    task.wait(0.08)
+    local calc_110 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _111 =  1.5 < calc_110.Magnitude
+    local calc_112 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_113 = (calc_112.Unit * 1.5)
+    local calc_114 = (v3.Position + "calc_113")
+    v3.CFrame = CFrame.new(calc_114)
+    task.wait(0.08)
+    local calc_117 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _118 =  1.5 < calc_117.Magnitude
+    local calc_119 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_120 = (calc_119.Unit * 1.5)
+    local calc_121 = (v3.Position + "calc_120")
+    v3.CFrame = CFrame.new(calc_121)
+    task.wait(0.08)
+    local calc_124 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _125 =  1.5 < calc_124.Magnitude
+    local calc_126 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_127 = (calc_126.Unit * 1.5)
+    local calc_128 = (v3.Position + "calc_127")
+    v3.CFrame = CFrame.new(calc_128)
+    task.wait(0.08)
+    local calc_131 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _132 =  1.5 < calc_131.Magnitude
+    local calc_133 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_134 = (calc_133.Unit * 1.5)
+    local calc_135 = (v3.Position + "calc_134")
+    v3.CFrame = CFrame.new(calc_135)
+    task.wait(0.08)
+    local calc_138 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _139 =  1.5 < calc_138.Magnitude
+    local calc_140 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_141 = (calc_140.Unit * 1.5)
+    local calc_142 = (v3.Position + "calc_141")
+    v3.CFrame = CFrame.new(calc_142)
+    task.wait(0.08)
+    local calc_145 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _146 =  1.5 < calc_145.Magnitude
+    local calc_147 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_148 = (calc_147.Unit * 1.5)
+    local calc_149 = (v3.Position + "calc_148")
+    v3.CFrame = CFrame.new(calc_149)
+    task.wait(0.08)
+    local calc_152 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _153 =  1.5 < calc_152.Magnitude
+    local calc_154 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_155 = (calc_154.Unit * 1.5)
+    local calc_156 = (v3.Position + "calc_155")
+    v3.CFrame = CFrame.new(calc_156)
+    task.wait(0.08)
+    local calc_159 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _160 =  1.5 < calc_159.Magnitude
+    local calc_161 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_162 = (calc_161.Unit * 1.5)
+    local calc_163 = (v3.Position + "calc_162")
+    v3.CFrame = CFrame.new(calc_163)
+    task.wait(0.08)
+    local calc_166 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _167 =  1.5 < calc_166.Magnitude
+    local calc_168 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_169 = (calc_168.Unit * 1.5)
+    local calc_170 = (v3.Position + "calc_169")
+    v3.CFrame = CFrame.new(calc_170)
+    task.wait(0.08)
+    local calc_173 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _174 =  1.5 < calc_173.Magnitude
+    local calc_175 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_176 = (calc_175.Unit * 1.5)
+    local calc_177 = (v3.Position + "calc_176")
+    v3.CFrame = CFrame.new(calc_177)
+    task.wait(0.08)
+    local calc_180 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _181 =  1.5 < calc_180.Magnitude
+    local calc_182 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_183 = (calc_182.Unit * 1.5)
+    local calc_184 = (v3.Position + "calc_183")
+    v3.CFrame = CFrame.new(calc_184)
+    task.wait(0.08)
+    local calc_187 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _188 =  1.5 < calc_187.Magnitude
+    local calc_189 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_190 = (calc_189.Unit * 1.5)
+    local calc_191 = (v3.Position + "calc_190")
+    v3.CFrame = CFrame.new(calc_191)
+    task.wait(0.08)
+    local calc_194 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _195 =  1.5 < calc_194.Magnitude
+    local calc_196 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_197 = (calc_196.Unit * 1.5)
+    local calc_198 = (v3.Position + "calc_197")
+    v3.CFrame = CFrame.new(calc_198)
+    task.wait(0.08)
+    local calc_201 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _202 =  1.5 < calc_201.Magnitude
+    local calc_203 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_204 = (calc_203.Unit * 1.5)
+    local calc_205 = (v3.Position + "calc_204")
+    v3.CFrame = CFrame.new(calc_205)
+    task.wait(0.08)
+    local calc_208 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _209 =  1.5 < calc_208.Magnitude
+    local calc_210 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_211 = (calc_210.Unit * 1.5)
+    local calc_212 = (v3.Position + "calc_211")
+    v3.CFrame = CFrame.new(calc_212)
+    task.wait(0.08)
+    local calc_215 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _216 =  1.5 < calc_215.Magnitude
+    local calc_217 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_218 = (calc_217.Unit * 1.5)
+    local calc_219 = (v3.Position + "calc_218")
+    v3.CFrame = CFrame.new(calc_219)
+    task.wait(0.08)
+    local calc_222 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _223 =  1.5 < calc_222.Magnitude
+    local calc_224 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_225 = (calc_224.Unit * 1.5)
+    local calc_226 = (v3.Position + "calc_225")
+    v3.CFrame = CFrame.new(calc_226)
+    task.wait(0.08)
+    local calc_229 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _230 =  1.5 < calc_229.Magnitude
+    local calc_231 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_232 = (calc_231.Unit * 1.5)
+    local calc_233 = (v3.Position + "calc_232")
+    v3.CFrame = CFrame.new(calc_233)
+    task.wait(0.08)
+    local calc_236 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _237 =  1.5 < calc_236.Magnitude
+    local calc_238 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_239 = (calc_238.Unit * 1.5)
+    local calc_240 = (v3.Position + "calc_239")
+    v3.CFrame = CFrame.new(calc_240)
+    task.wait(0.08)
+    local calc_243 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _244 =  1.5 < calc_243.Magnitude
+    local calc_245 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_246 = (calc_245.Unit * 1.5)
+    local calc_247 = (v3.Position + "calc_246")
+    v3.CFrame = CFrame.new(calc_247)
+    task.wait(0.08)
+    local calc_250 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _251 =  1.5 < calc_250.Magnitude
+    local calc_252 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_253 = (calc_252.Unit * 1.5)
+    local calc_254 = (v3.Position + "calc_253")
+    v3.CFrame = CFrame.new(calc_254)
+    task.wait(0.08)
+    local calc_257 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _258 =  1.5 < calc_257.Magnitude
+    local calc_259 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_260 = (calc_259.Unit * 1.5)
+    local calc_261 = (v3.Position + "calc_260")
+    v3.CFrame = CFrame.new(calc_261)
+    task.wait(0.08)
+    local calc_264 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _265 =  1.5 < calc_264.Magnitude
+    local calc_266 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_267 = (calc_266.Unit * 1.5)
+    local calc_268 = (v3.Position + "calc_267")
+    v3.CFrame = CFrame.new(calc_268)
+    task.wait(0.08)
+    local calc_271 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _272 =  1.5 < calc_271.Magnitude
+    local calc_273 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_274 = (calc_273.Unit * 1.5)
+    local calc_275 = (v3.Position + "calc_274")
+    v3.CFrame = CFrame.new(calc_275)
+    task.wait(0.08)
+    local calc_278 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _279 =  1.5 < calc_278.Magnitude
+    local calc_280 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_281 = (calc_280.Unit * 1.5)
+    local calc_282 = (v3.Position + "calc_281")
+    v3.CFrame = CFrame.new(calc_282)
+    task.wait(0.08)
+    local calc_285 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _286 =  1.5 < calc_285.Magnitude
+    local calc_287 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_288 = (calc_287.Unit * 1.5)
+    local calc_289 = (v3.Position + "calc_288")
+    v3.CFrame = CFrame.new(calc_289)
+    task.wait(0.08)
+    local calc_292 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _293 =  1.5 < calc_292.Magnitude
+    local calc_294 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_295 = (calc_294.Unit * 1.5)
+    local calc_296 = (v3.Position + "calc_295")
+    v3.CFrame = CFrame.new(calc_296)
+    task.wait(0.08)
+    local calc_299 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _300 =  1.5 < calc_299.Magnitude
+    local calc_301 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_302 = (calc_301.Unit * 1.5)
+    local calc_303 = (v3.Position + "calc_302")
+    v3.CFrame = CFrame.new(calc_303)
+    task.wait(0.08)
+    local calc_306 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _307 =  1.5 < calc_306.Magnitude
+    local calc_308 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_309 = (calc_308.Unit * 1.5)
+    local calc_310 = (v3.Position + "calc_309")
+    v3.CFrame = CFrame.new(calc_310)
+    task.wait(0.08)
+    local calc_313 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _314 =  1.5 < calc_313.Magnitude
+    local calc_315 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_316 = (calc_315.Unit * 1.5)
+    local calc_317 = (v3.Position + "calc_316")
+    v3.CFrame = CFrame.new(calc_317)
+    task.wait(0.08)
+    local calc_320 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _321 =  1.5 < calc_320.Magnitude
+    local calc_322 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_323 = (calc_322.Unit * 1.5)
+    local calc_324 = (v3.Position + "calc_323")
+    v3.CFrame = CFrame.new(calc_324)
+    task.wait(0.08)
+    local calc_327 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _328 =  1.5 < calc_327.Magnitude
+    local calc_329 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_330 = (calc_329.Unit * 1.5)
+    local calc_331 = (v3.Position + "calc_330")
+    v3.CFrame = CFrame.new(calc_331)
+    task.wait(0.08)
+    local calc_334 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _335 =  1.5 < calc_334.Magnitude
+    local calc_336 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_337 = (calc_336.Unit * 1.5)
+    local calc_338 = (v3.Position + "calc_337")
+    v3.CFrame = CFrame.new(calc_338)
+    task.wait(0.08)
+    local calc_341 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _342 =  1.5 < calc_341.Magnitude
+    local calc_343 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_344 = (calc_343.Unit * 1.5)
+    local calc_345 = (v3.Position + "calc_344")
+    v3.CFrame = CFrame.new(calc_345)
+    task.wait(0.08)
+    local calc_348 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _349 =  1.5 < calc_348.Magnitude
+    local calc_350 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_351 = (calc_350.Unit * 1.5)
+    local calc_352 = (v3.Position + "calc_351")
+    v3.CFrame = CFrame.new(calc_352)
+    task.wait(0.08)
+    local calc_355 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _356 =  1.5 < calc_355.Magnitude
+    local calc_357 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_358 = (calc_357.Unit * 1.5)
+    local calc_359 = (v3.Position + "calc_358")
+    v3.CFrame = CFrame.new(calc_359)
+    task.wait(0.08)
+    local calc_362 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _363 =  1.5 < calc_362.Magnitude
+    local calc_364 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_365 = (calc_364.Unit * 1.5)
+    local calc_366 = (v3.Position + "calc_365")
+    v3.CFrame = CFrame.new(calc_366)
+    task.wait(0.08)
+    local calc_369 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _370 =  1.5 < calc_369.Magnitude
+    local calc_371 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_372 = (calc_371.Unit * 1.5)
+    local calc_373 = (v3.Position + "calc_372")
+    v3.CFrame = CFrame.new(calc_373)
+    task.wait(0.08)
+    local calc_376 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _377 =  1.5 < calc_376.Magnitude
+    local calc_378 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_379 = (calc_378.Unit * 1.5)
+    local calc_380 = (v3.Position + "calc_379")
+    v3.CFrame = CFrame.new(calc_380)
+    task.wait(0.08)
+    local calc_383 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _384 =  1.5 < calc_383.Magnitude
+    local calc_385 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_386 = (calc_385.Unit * 1.5)
+    local calc_387 = (v3.Position + "calc_386")
+    v3.CFrame = CFrame.new(calc_387)
+    task.wait(0.08)
+    local calc_390 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _391 =  1.5 < calc_390.Magnitude
+    local calc_392 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_393 = (calc_392.Unit * 1.5)
+    local calc_394 = (v3.Position + "calc_393")
+    v3.CFrame = CFrame.new(calc_394)
+    task.wait(0.08)
+    local calc_397 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _398 =  1.5 < calc_397.Magnitude
+    local calc_399 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_400 = (calc_399.Unit * 1.5)
+    local calc_401 = (v3.Position + "calc_400")
+    v3.CFrame = CFrame.new(calc_401)
+    task.wait(0.08)
+    local calc_404 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _405 =  1.5 < calc_404.Magnitude
+    local calc_406 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_407 = (calc_406.Unit * 1.5)
+    local calc_408 = (v3.Position + "calc_407")
+    v3.CFrame = CFrame.new(calc_408)
+    task.wait(0.08)
+    local calc_411 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _412 =  1.5 < calc_411.Magnitude
+    local calc_413 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_414 = (calc_413.Unit * 1.5)
+    local calc_415 = (v3.Position + "calc_414")
+    v3.CFrame = CFrame.new(calc_415)
+    task.wait(0.08)
+    local calc_418 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _419 =  1.5 < calc_418.Magnitude
+    local calc_420 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_421 = (calc_420.Unit * 1.5)
+    local calc_422 = (v3.Position + "calc_421")
+    v3.CFrame = CFrame.new(calc_422)
+    task.wait(0.08)
+    local calc_425 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _426 =  1.5 < calc_425.Magnitude
+    local calc_427 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_428 = (calc_427.Unit * 1.5)
+    local calc_429 = (v3.Position + "calc_428")
+    v3.CFrame = CFrame.new(calc_429)
+    task.wait(0.08)
+    local calc_432 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _433 =  1.5 < calc_432.Magnitude
+    local calc_434 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_435 = (calc_434.Unit * 1.5)
+    local calc_436 = (v3.Position + "calc_435")
+    v3.CFrame = CFrame.new(calc_436)
+    task.wait(0.08)
+    local calc_439 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _440 =  1.5 < calc_439.Magnitude
+    local calc_441 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_442 = (calc_441.Unit * 1.5)
+    local calc_443 = (v3.Position + "calc_442")
+    v3.CFrame = CFrame.new(calc_443)
+    task.wait(0.08)
+    local calc_446 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _447 =  1.5 < calc_446.Magnitude
+    local calc_448 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_449 = (calc_448.Unit * 1.5)
+    local calc_450 = (v3.Position + "calc_449")
+    v3.CFrame = CFrame.new(calc_450)
+    task.wait(0.08)
+    local calc_453 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _454 =  1.5 < calc_453.Magnitude
+    local calc_455 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_456 = (calc_455.Unit * 1.5)
+    local calc_457 = (v3.Position + "calc_456")
+    v3.CFrame = CFrame.new(calc_457)
+    task.wait(0.08)
+    local calc_460 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _461 =  1.5 < calc_460.Magnitude
+    local calc_462 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_463 = (calc_462.Unit * 1.5)
+    local calc_464 = (v3.Position + "calc_463")
+    v3.CFrame = CFrame.new(calc_464)
+    task.wait(0.08)
+    local calc_467 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _468 =  1.5 < calc_467.Magnitude
+    local calc_469 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_470 = (calc_469.Unit * 1.5)
+    local calc_471 = (v3.Position + "calc_470")
+    v3.CFrame = CFrame.new(calc_471)
+    task.wait(0.08)
+    local calc_474 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _475 =  1.5 < calc_474.Magnitude
+    local calc_476 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_477 = (calc_476.Unit * 1.5)
+    local calc_478 = (v3.Position + "calc_477")
+    v3.CFrame = CFrame.new(calc_478)
+    task.wait(0.08)
+    local calc_481 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _482 =  1.5 < calc_481.Magnitude
+    local calc_483 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_484 = (calc_483.Unit * 1.5)
+    local calc_485 = (v3.Position + "calc_484")
+    v3.CFrame = CFrame.new(calc_485)
+    task.wait(0.08)
+    local calc_488 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _489 =  1.5 < calc_488.Magnitude
+    local calc_490 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_491 = (calc_490.Unit * 1.5)
+    local calc_492 = (v3.Position + "calc_491")
+    v3.CFrame = CFrame.new(calc_492)
+    task.wait(0.08)
+    local calc_495 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _496 =  1.5 < calc_495.Magnitude
+    local calc_497 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_498 = (calc_497.Unit * 1.5)
+    local calc_499 = (v3.Position + "calc_498")
+    v3.CFrame = CFrame.new(calc_499)
+    task.wait(0.08)
+    local calc_502 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _503 =  1.5 < calc_502.Magnitude
+    local calc_504 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_505 = (calc_504.Unit * 1.5)
+    local calc_506 = (v3.Position + "calc_505")
+    v3.CFrame = CFrame.new(calc_506)
+    task.wait(0.08)
+    local calc_509 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _510 =  1.5 < calc_509.Magnitude
+    local calc_511 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_512 = (calc_511.Unit * 1.5)
+    local calc_513 = (v3.Position + "calc_512")
+    v3.CFrame = CFrame.new(calc_513)
+    task.wait(0.08)
+    local calc_516 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _517 =  1.5 < calc_516.Magnitude
+    local calc_518 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local calc_519 = (calc_518.Unit * 1.5)
+    local calc_520 = (v3.Position + "calc_519")
+    v3.CFrame = CFrame.new(calc_520)
+    task.wait(0.08)
+    local calc_523 = (Vector3.new(Vector3.new(511, 3, 598).X, -1.5, Vector3.new(511, 3, 598).Z) - v3.Position)
+    local _524 =  1.5 < calc_523.Magnitude
+end)
+end
+})
+local LocalPlayer = game.Players.LocalPlayer
+local RunService = game:GetService('RunService')
+local v33 = v18:Toggle({
+    Flag = "Noclip",
+    Name = "Noclip",
+    Callback = function(n)
+        local part_449 = Instance.new("Part")
+
+        part_449.Size = Vector3.new(15000, 50, 15000)
+        part_449.Anchored = true
+        part_449.CanCollide = true
+        part_449.Transparency = 1
+        part_449.Name = "NoclipFloor_Base"
+        part_449.Parent = part_449
+        local v8 = game:GetService("Workspace"):GetDescendants()
+        RunService.Stepped:Connect(function(arg1, arg2)
+    local character_1 = LocalPlayer.Character
+    local character_FindFirstChild_2 = character_1.FindFirstChild
+    local v3 = character_FindFirstChild_2(character_1, "HumanoidRootPart")
+    RaycastParams.new().FilterDescendantsInstances = {
+    character_1,
+    {}
+}
+    RaycastParams.new().FilterType = Enum.RaycastFilterType.Exclude
+    local v6 = game:GetService("Workspace").Raycast(game:GetService("Workspace"), v3.Position, Vector3.new(0, -1000, 0), RaycastParams.new())
+    local calc_7 = (v6.Position - Vector3.new(0, 25, 0))
+    part_449.Position = calc_7
+end)
+end
+})
+local ProximityPromptService = game:GetService('ProximityPromptService')
+-- Not found in game: ProximityPromptService
+local Workspace = game:GetService('Workspace')
+local v37 = v18:Toggle({
+    Flag = "Instant",
+    Name = "Instant Interact",
+    Callback = function(n, b, d)
+        local v1 = Workspace:GetDescendants()
+end
+})
+local v38 = v17.Label(v17, {
+    Name = "1. noclip on"
+})
+local v39 = v17.Label(v17, {
+    Name = "2. start tp"
+})
+local Players = game:GetService('Players')
+local cloneref_41 = cloneref(Players)
+local v42 = cloneref_41.LocalPlayer.Character:WaitForChild("HumanoidRootPart")
+local v43 = v17:Toggle({
+    Flag = "Instant",
+    Name = "apartament",
+    Callback = function(n, b, d, s)
+        task.spawn(function(n, b, d)
+    local v1 = cloneref_41.LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+    local calc_2 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(v1.Position.X, v1.Position.Z))
+    local _3 =  1.9 < calc_2.Magnitude
+    local calc_4 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_5 = (calc_4.Unit * 1.9)
+    local calc_6 = (v1.Position + "calc_5")
+    local calc_7 = (calc_6 + "calc_4.Unit")
+    v1.CFrame = CFrame.new(calc_6, calc_7)
+    local calc_9 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_6.X, calc_6.Z))
+    task.wait(0.1)
+    local _11 =  1.9 < calc_9.Magnitude
+    local calc_12 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_13 = (calc_12.Unit * 1.9)
+    local calc_14 = (v1.Position + "calc_13")
+    local calc_15 = (calc_14 + "calc_12.Unit")
+    v1.CFrame = CFrame.new(calc_14, calc_15)
+    local calc_17 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_14.X, calc_14.Z))
+    task.wait(0.1)
+    local _19 =  1.9 < calc_17.Magnitude
+    local calc_20 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_21 = (calc_20.Unit * 1.9)
+    local calc_22 = (v1.Position + "calc_21")
+    local calc_23 = (calc_22 + "calc_20.Unit")
+    v1.CFrame = CFrame.new(calc_22, calc_23)
+    local calc_25 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_22.X, calc_22.Z))
+    task.wait(0.1)
+    local _27 =  1.9 < calc_25.Magnitude
+    local calc_28 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_29 = (calc_28.Unit * 1.9)
+    local calc_30 = (v1.Position + "calc_29")
+    local calc_31 = (calc_30 + "calc_28.Unit")
+    v1.CFrame = CFrame.new(calc_30, calc_31)
+    local calc_33 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_30.X, calc_30.Z))
+    task.wait(0.1)
+    local _35 =  1.9 < calc_33.Magnitude
+    local calc_36 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_37 = (calc_36.Unit * 1.9)
+    local calc_38 = (v1.Position + "calc_37")
+    local calc_39 = (calc_38 + "calc_36.Unit")
+    v1.CFrame = CFrame.new(calc_38, calc_39)
+    local calc_41 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_38.X, calc_38.Z))
+    task.wait(0.1)
+    local _43 =  1.9 < calc_41.Magnitude
+    local calc_44 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_45 = (calc_44.Unit * 1.9)
+    local calc_46 = (v1.Position + "calc_45")
+    local calc_47 = (calc_46 + "calc_44.Unit")
+    v1.CFrame = CFrame.new(calc_46, calc_47)
+    local calc_49 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_46.X, calc_46.Z))
+    task.wait(0.1)
+    local _51 =  1.9 < calc_49.Magnitude
+    local calc_52 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_53 = (calc_52.Unit * 1.9)
+    local calc_54 = (v1.Position + "calc_53")
+    local calc_55 = (calc_54 + "calc_52.Unit")
+    v1.CFrame = CFrame.new(calc_54, calc_55)
+    local calc_57 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_54.X, calc_54.Z))
+    task.wait(0.1)
+    local _59 =  1.9 < calc_57.Magnitude
+    local calc_60 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_61 = (calc_60.Unit * 1.9)
+    local calc_62 = (v1.Position + "calc_61")
+    local calc_63 = (calc_62 + "calc_60.Unit")
+    v1.CFrame = CFrame.new(calc_62, calc_63)
+    local calc_65 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_62.X, calc_62.Z))
+    task.wait(0.1)
+    local _67 =  1.9 < calc_65.Magnitude
+    local calc_68 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_69 = (calc_68.Unit * 1.9)
+    local calc_70 = (v1.Position + "calc_69")
+    local calc_71 = (calc_70 + "calc_68.Unit")
+    v1.CFrame = CFrame.new(calc_70, calc_71)
+    local calc_73 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_70.X, calc_70.Z))
+    task.wait(0.1)
+    local _75 =  1.9 < calc_73.Magnitude
+    local calc_76 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_77 = (calc_76.Unit * 1.9)
+    local calc_78 = (v1.Position + "calc_77")
+    local calc_79 = (calc_78 + "calc_76.Unit")
+    v1.CFrame = CFrame.new(calc_78, calc_79)
+    local calc_81 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_78.X, calc_78.Z))
+    task.wait(0.1)
+    local _83 =  1.9 < calc_81.Magnitude
+    local calc_84 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_85 = (calc_84.Unit * 1.9)
+    local calc_86 = (v1.Position + "calc_85")
+    local calc_87 = (calc_86 + "calc_84.Unit")
+    v1.CFrame = CFrame.new(calc_86, calc_87)
+    local calc_89 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_86.X, calc_86.Z))
+    task.wait(0.1)
+    local _91 =  1.9 < calc_89.Magnitude
+    local calc_92 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_93 = (calc_92.Unit * 1.9)
+    local calc_94 = (v1.Position + "calc_93")
+    local calc_95 = (calc_94 + "calc_92.Unit")
+    v1.CFrame = CFrame.new(calc_94, calc_95)
+    local calc_97 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_94.X, calc_94.Z))
+    task.wait(0.1)
+    local _99 =  1.9 < calc_97.Magnitude
+    local calc_100 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_101 = (calc_100.Unit * 1.9)
+    local calc_102 = (v1.Position + "calc_101")
+    local calc_103 = (calc_102 + "calc_100.Unit")
+    v1.CFrame = CFrame.new(calc_102, calc_103)
+    local calc_105 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_102.X, calc_102.Z))
+    task.wait(0.1)
+    local _107 =  1.9 < calc_105.Magnitude
+    local calc_108 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_109 = (calc_108.Unit * 1.9)
+    local calc_110 = (v1.Position + "calc_109")
+    local calc_111 = (calc_110 + "calc_108.Unit")
+    v1.CFrame = CFrame.new(calc_110, calc_111)
+    local calc_113 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_110.X, calc_110.Z))
+    task.wait(0.1)
+    local _115 =  1.9 < calc_113.Magnitude
+    local calc_116 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_117 = (calc_116.Unit * 1.9)
+    local calc_118 = (v1.Position + "calc_117")
+    local calc_119 = (calc_118 + "calc_116.Unit")
+    v1.CFrame = CFrame.new(calc_118, calc_119)
+    local calc_121 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_118.X, calc_118.Z))
+    task.wait(0.1)
+    local _123 =  1.9 < calc_121.Magnitude
+    local calc_124 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_125 = (calc_124.Unit * 1.9)
+    local calc_126 = (v1.Position + "calc_125")
+    local calc_127 = (calc_126 + "calc_124.Unit")
+    v1.CFrame = CFrame.new(calc_126, calc_127)
+    local calc_129 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_126.X, calc_126.Z))
+    task.wait(0.1)
+    local _131 =  1.9 < calc_129.Magnitude
+    local calc_132 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_133 = (calc_132.Unit * 1.9)
+    local calc_134 = (v1.Position + "calc_133")
+    local calc_135 = (calc_134 + "calc_132.Unit")
+    v1.CFrame = CFrame.new(calc_134, calc_135)
+    local calc_137 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_134.X, calc_134.Z))
+    task.wait(0.1)
+    local _139 =  1.9 < calc_137.Magnitude
+    local calc_140 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_141 = (calc_140.Unit * 1.9)
+    local calc_142 = (v1.Position + "calc_141")
+    local calc_143 = (calc_142 + "calc_140.Unit")
+    v1.CFrame = CFrame.new(calc_142, calc_143)
+    local calc_145 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_142.X, calc_142.Z))
+    task.wait(0.1)
+    local _147 =  1.9 < calc_145.Magnitude
+    local calc_148 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_149 = (calc_148.Unit * 1.9)
+    local calc_150 = (v1.Position + "calc_149")
+    local calc_151 = (calc_150 + "calc_148.Unit")
+    v1.CFrame = CFrame.new(calc_150, calc_151)
+    local calc_153 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_150.X, calc_150.Z))
+    task.wait(0.1)
+    local _155 =  1.9 < calc_153.Magnitude
+    local calc_156 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_157 = (calc_156.Unit * 1.9)
+    local calc_158 = (v1.Position + "calc_157")
+    local calc_159 = (calc_158 + "calc_156.Unit")
+    v1.CFrame = CFrame.new(calc_158, calc_159)
+    local calc_161 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_158.X, calc_158.Z))
+    task.wait(0.1)
+    local _163 =  1.9 < calc_161.Magnitude
+    local calc_164 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_165 = (calc_164.Unit * 1.9)
+    local calc_166 = (v1.Position + "calc_165")
+    local calc_167 = (calc_166 + "calc_164.Unit")
+    v1.CFrame = CFrame.new(calc_166, calc_167)
+    local calc_169 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_166.X, calc_166.Z))
+    task.wait(0.1)
+    local _171 =  1.9 < calc_169.Magnitude
+    local calc_172 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_173 = (calc_172.Unit * 1.9)
+    local calc_174 = (v1.Position + "calc_173")
+    local calc_175 = (calc_174 + "calc_172.Unit")
+    v1.CFrame = CFrame.new(calc_174, calc_175)
+    local calc_177 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_174.X, calc_174.Z))
+    task.wait(0.1)
+    local _179 =  1.9 < calc_177.Magnitude
+    local calc_180 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_181 = (calc_180.Unit * 1.9)
+    local calc_182 = (v1.Position + "calc_181")
+    local calc_183 = (calc_182 + "calc_180.Unit")
+    v1.CFrame = CFrame.new(calc_182, calc_183)
+    local calc_185 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_182.X, calc_182.Z))
+    task.wait(0.1)
+    local _187 =  1.9 < calc_185.Magnitude
+    local calc_188 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_189 = (calc_188.Unit * 1.9)
+    local calc_190 = (v1.Position + "calc_189")
+    local calc_191 = (calc_190 + "calc_188.Unit")
+    v1.CFrame = CFrame.new(calc_190, calc_191)
+    local calc_193 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_190.X, calc_190.Z))
+    task.wait(0.1)
+    local _195 =  1.9 < calc_193.Magnitude
+    local calc_196 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_197 = (calc_196.Unit * 1.9)
+    local calc_198 = (v1.Position + "calc_197")
+    local calc_199 = (calc_198 + "calc_196.Unit")
+    v1.CFrame = CFrame.new(calc_198, calc_199)
+    local calc_201 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_198.X, calc_198.Z))
+    task.wait(0.1)
+    local _203 =  1.9 < calc_201.Magnitude
+    local calc_204 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_205 = (calc_204.Unit * 1.9)
+    local calc_206 = (v1.Position + "calc_205")
+    local calc_207 = (calc_206 + "calc_204.Unit")
+    v1.CFrame = CFrame.new(calc_206, calc_207)
+    local calc_209 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_206.X, calc_206.Z))
+    task.wait(0.1)
+    local _211 =  1.9 < calc_209.Magnitude
+    local calc_212 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_213 = (calc_212.Unit * 1.9)
+    local calc_214 = (v1.Position + "calc_213")
+    local calc_215 = (calc_214 + "calc_212.Unit")
+    v1.CFrame = CFrame.new(calc_214, calc_215)
+    local calc_217 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_214.X, calc_214.Z))
+    task.wait(0.1)
+    local _219 =  1.9 < calc_217.Magnitude
+    local calc_220 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_221 = (calc_220.Unit * 1.9)
+    local calc_222 = (v1.Position + "calc_221")
+    local calc_223 = (calc_222 + "calc_220.Unit")
+    v1.CFrame = CFrame.new(calc_222, calc_223)
+    local calc_225 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_222.X, calc_222.Z))
+    task.wait(0.1)
+    local _227 =  1.9 < calc_225.Magnitude
+    local calc_228 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_229 = (calc_228.Unit * 1.9)
+    local calc_230 = (v1.Position + "calc_229")
+    local calc_231 = (calc_230 + "calc_228.Unit")
+    v1.CFrame = CFrame.new(calc_230, calc_231)
+    local calc_233 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_230.X, calc_230.Z))
+    task.wait(0.1)
+    local _235 =  1.9 < calc_233.Magnitude
+    local calc_236 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_237 = (calc_236.Unit * 1.9)
+    local calc_238 = (v1.Position + "calc_237")
+    local calc_239 = (calc_238 + "calc_236.Unit")
+    v1.CFrame = CFrame.new(calc_238, calc_239)
+    local calc_241 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_238.X, calc_238.Z))
+    task.wait(0.1)
+    local _243 =  1.9 < calc_241.Magnitude
+    local calc_244 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_245 = (calc_244.Unit * 1.9)
+    local calc_246 = (v1.Position + "calc_245")
+    local calc_247 = (calc_246 + "calc_244.Unit")
+    v1.CFrame = CFrame.new(calc_246, calc_247)
+    local calc_249 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_246.X, calc_246.Z))
+    task.wait(0.1)
+    local _251 =  1.9 < calc_249.Magnitude
+    local calc_252 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_253 = (calc_252.Unit * 1.9)
+    local calc_254 = (v1.Position + "calc_253")
+    local calc_255 = (calc_254 + "calc_252.Unit")
+    v1.CFrame = CFrame.new(calc_254, calc_255)
+    local calc_257 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_254.X, calc_254.Z))
+    task.wait(0.1)
+    local _259 =  1.9 < calc_257.Magnitude
+    local calc_260 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_261 = (calc_260.Unit * 1.9)
+    local calc_262 = (v1.Position + "calc_261")
+    local calc_263 = (calc_262 + "calc_260.Unit")
+    v1.CFrame = CFrame.new(calc_262, calc_263)
+    local calc_265 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_262.X, calc_262.Z))
+    task.wait(0.1)
+    local _267 =  1.9 < calc_265.Magnitude
+    local calc_268 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_269 = (calc_268.Unit * 1.9)
+    local calc_270 = (v1.Position + "calc_269")
+    local calc_271 = (calc_270 + "calc_268.Unit")
+    v1.CFrame = CFrame.new(calc_270, calc_271)
+    local calc_273 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_270.X, calc_270.Z))
+    task.wait(0.1)
+    local _275 =  1.9 < calc_273.Magnitude
+    local calc_276 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_277 = (calc_276.Unit * 1.9)
+    local calc_278 = (v1.Position + "calc_277")
+    local calc_279 = (calc_278 + "calc_276.Unit")
+    v1.CFrame = CFrame.new(calc_278, calc_279)
+    local calc_281 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_278.X, calc_278.Z))
+    task.wait(0.1)
+    local _283 =  1.9 < calc_281.Magnitude
+    local calc_284 = (Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z) - v1.Position)
+    local calc_285 = (calc_284.Unit * 1.9)
+    local calc_286 = (v1.Position + "calc_285")
+    local calc_287 = (calc_286 + "calc_284.Unit")
+    v1.CFrame = CFrame.new(calc_286, calc_287)
+    local calc_289 = (Vector2.new(Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).X, Vector3.new(Vector3.new(902, 10, 73).X, Vector3.new(902, 10, 73).Y, Vector3.new(902, 10, 73).Z).Z) - Vector2.new(calc_286.X, calc_286.Z))
+    end)
+end
+})
